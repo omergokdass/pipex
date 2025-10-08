@@ -3,7 +3,7 @@ CC          = cc
 CFLAGS      = -Wall -Wextra -Werror
 RM          = rm -f
 
-SRCS        = main.c utils.c
+SRCS        = main.c utils.c process.c
 OBJS        = $(SRCS:.c=.o)
 
 LIBFT_DIR   = ./libft

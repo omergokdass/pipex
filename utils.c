@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ogokdas <ogokdas@student.42istanbul.com    +#+  +:+       +#+        */
+/*   By: ogokdas <ogokdas@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 17:04:28 by ogokdas           #+#    #+#             */
-/*   Updated: 2025/10/07 20:16:06 by ogokdas          ###   ########.fr       */
+/*   Updated: 2025/10/08 17:20:03 by ogokdas          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ static char	*get_path_env(char **envp)
 	i = 0;
 	while (envp[i])
 	{
-		if (!strncmp(envp[i], "PATH=", 5))
+		if (!ft_strncmp(envp[i], "PATH=", 5))
 			return (envp[i] + 5);
 		i++;
 	}
@@ -47,14 +47,27 @@ static char	*get_path_env(char **envp)
 
 static char	*join_path(const char *dir, const char *cmd)
 {
-	size_t	len;
 	char	*full;
+	size_t	i;
+	size_t	j;
+	size_t	len;
 
 	len = strlen(dir) + strlen(cmd) + 2;
 	full = malloc(len);
 	if (!full)
 		return (NULL);
-	snprintf(full, len, "%s/%s", dir, cmd);
+	i = -1;
+	while (dir[++i])
+		full[i] = dir[i];
+	full[i++] = '/';
+	j = 0;
+	while (cmd[j])
+	{
+		full[i] = cmd[j];
+		i++;
+		j++;
+	}
+	full[i] = '\0';
 	return (full);
 }
 

@@ -15,16 +15,19 @@
 
 # include <unistd.h>
 # include <stdlib.h>
-# include <fcntl.h>
 # include <stdio.h>
-# include "libft.h"
-# include <errno.h>
+# include <fcntl.h>
 # include <sys/wait.h>
-#include <string.h>
+# include <string.h>
+# include "libft/libft.h"
 
-/* utils.c */
-char	*find_command(char *cmd, char **envp);
-void	free_strs(char **arr);
 void	perror_exit(const char *msg, int code);
+void	free_strs(char **arr);
+char	*find_command(char *cmd, char **envp);
+
+void	child_first(char **argv, char **envp, int fd[2]);
+void	child_second(char **argv, char **envp, int fd[2]);
+
+int		run_pipex(char **argv, char **envp);
 
 #endif
